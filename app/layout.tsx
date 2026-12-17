@@ -42,7 +42,7 @@ export default function RootLayout({
                   <ShieldCheck aria-hidden="true" className="size-5" />
                 </span>
                 <span className="text-lg font-semibold tracking-tight text-foreground">
-                  Clearline
+                  SSPM
                 </span>
               </Link>
               <nav
