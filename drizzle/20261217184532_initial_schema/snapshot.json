@@ -1,0 +1,6930 @@
+{
+  "type": "base",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "02123fac-1b65-48d8-98fe-d0fc03176714",
+  "prevIds": [
+    "00000000-0000-0000-0000-000000000000"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "attendance_status"
+      ],
+      "writes": [
+        "s|enum|public.attendance_status",
+        "n|enum|public.attendance_status",
+        "e|enum|public.attendance_status",
+        "n|type|public.attendance_status"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "recommendation_kind"
+      ],
+      "writes": [
+        "s|enum|public.recommendation_kind",
+        "n|enum|public.recommendation_kind",
+        "e|enum|public.recommendation_kind",
+        "n|type|public.recommendation_kind"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "recommendation_status"
+      ],
+      "writes": [
+        "s|enum|public.recommendation_status",
+        "n|enum|public.recommendation_status",
+        "e|enum|public.recommendation_status",
+        "n|type|public.recommendation_status"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "resource_kind"
+      ],
+      "writes": [
+        "s|enum|public.resource_kind",
+        "n|enum|public.resource_kind",
+        "e|enum|public.resource_kind",
+        "n|type|public.resource_kind"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "sms_approval_status"
+      ],
+      "writes": [
+        "s|enum|public.sms_approval_status",
+        "n|enum|public.sms_approval_status",
+        "e|enum|public.sms_approval_status",
+        "n|type|public.sms_approval_status"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "sms_batch_status"
+      ],
+      "writes": [
+        "s|enum|public.sms_batch_status",
+        "n|enum|public.sms_batch_status",
+        "e|enum|public.sms_batch_status",
+        "n|type|public.sms_batch_status"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "sms_delivery_result"
+      ],
+      "writes": [
+        "s|enum|public.sms_delivery_result",
+        "n|enum|public.sms_delivery_result",
+        "e|enum|public.sms_delivery_result",
+        "n|type|public.sms_delivery_result"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "sms_send_state"
+      ],
+      "writes": [
+        "s|enum|public.sms_send_state",
+        "n|enum|public.sms_send_state",
+        "e|enum|public.sms_send_state",
+        "n|type|public.sms_send_state"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "user_role"
+      ],
+      "writes": [
+        "s|enum|public.user_role",
+        "n|enum|public.user_role",
+        "e|enum|public.user_role",
+        "n|type|public.user_role"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "guardians"
+      ],
+      "writes": [
+        "s|tbl|public.guardians",
+        "n|tbl|public.guardians",
+        "e|tbl|public.guardians",
+        "n|rel|public.guardians",
+        "n|type|public.guardians",
+        "n|rel|public.guardians_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "users"
+      ],
+      "writes": [
+        "s|tbl|public.users",
+        "n|tbl|public.users",
+        "e|tbl|public.users",
+        "n|rel|public.users",
+        "n|type|public.users",
+        "n|rel|public.users_pkey",
+        "n|rel|public.users_clerk_user_id_key",
+        "n|rel|public.users_email_key",
+        "n|rel|public.users_student_code_key"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.user_role"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "bs_months"
+      ],
+      "writes": [
+        "s|tbl|public.bs_months",
+        "n|tbl|public.bs_months",
+        "e|tbl|public.bs_months",
+        "n|rel|public.bs_months",
+        "n|type|public.bs_months",
+        "n|rel|public.bs_months_pkey",
+        "n|rel|public.bs_months_starts_on_key"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "school_holidays"
+      ],
+      "writes": [
+        "s|tbl|public.school_holidays",
+        "n|tbl|public.school_holidays",
+        "e|tbl|public.school_holidays",
+        "n|rel|public.school_holidays",
+        "n|type|public.school_holidays",
+        "n|rel|public.school_holidays_pkey",
+        "n|rel|public.school_holidays_date_key"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "academic_years"
+      ],
+      "writes": [
+        "s|tbl|public.academic_years",
+        "n|tbl|public.academic_years",
+        "e|tbl|public.academic_years",
+        "n|rel|public.academic_years",
+        "n|type|public.academic_years",
+        "n|rel|public.academic_years_pkey",
+        "n|rel|public.academic_years_name_key"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "class_teachers"
+      ],
+      "writes": [
+        "s|tbl|public.class_teachers",
+        "n|tbl|public.class_teachers",
+        "e|tbl|public.class_teachers",
+        "n|rel|public.class_teachers",
+        "n|type|public.class_teachers",
+        "n|rel|public.class_teachers_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "classes"
+      ],
+      "writes": [
+        "s|tbl|public.classes",
+        "n|tbl|public.classes",
+        "e|tbl|public.classes",
+        "n|rel|public.classes",
+        "n|type|public.classes",
+        "n|rel|public.classes_pkey",
+        "n|rel|public.classes_academic_year_id_name_unique"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "enrollments"
+      ],
+      "writes": [
+        "s|tbl|public.enrollments",
+        "n|tbl|public.enrollments",
+        "e|tbl|public.enrollments",
+        "n|rel|public.enrollments",
+        "n|type|public.enrollments",
+        "n|rel|public.enrollments_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "exams"
+      ],
+      "writes": [
+        "s|tbl|public.exams",
+        "n|tbl|public.exams",
+        "e|tbl|public.exams",
+        "n|rel|public.exams",
+        "n|type|public.exams",
+        "n|rel|public.exams_pkey",
+        "n|rel|public.exams_class_id_subject_id_term_id_name_unique"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "grade_scale"
+      ],
+      "writes": [
+        "s|tbl|public.grade_scale",
+        "n|tbl|public.grade_scale",
+        "e|tbl|public.grade_scale",
+        "n|rel|public.grade_scale",
+        "n|type|public.grade_scale",
+        "n|rel|public.grade_scale_pkey",
+        "n|rel|public.grade_scale_letter_key",
+        "n|rel|public.grade_scale_rank_key",
+        "n|rel|public.grade_scale_min_percent_key"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "marks"
+      ],
+      "writes": [
+        "s|tbl|public.marks",
+        "n|tbl|public.marks",
+        "e|tbl|public.marks",
+        "n|rel|public.marks",
+        "n|type|public.marks",
+        "n|rel|public.marks_pkey",
+        "n|rel|public.marks_exam_id_student_id_unique"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "school_settings"
+      ],
+      "writes": [
+        "s|tbl|public.school_settings",
+        "n|tbl|public.school_settings",
+        "e|tbl|public.school_settings",
+        "n|rel|public.school_settings",
+        "n|type|public.school_settings",
+        "n|rel|public.school_settings_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "subjects"
+      ],
+      "writes": [
+        "s|tbl|public.subjects",
+        "n|tbl|public.subjects",
+        "e|tbl|public.subjects",
+        "n|rel|public.subjects",
+        "n|type|public.subjects",
+        "n|rel|public.subjects_pkey",
+        "n|rel|public.subjects_name_key"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "terms"
+      ],
+      "writes": [
+        "s|tbl|public.terms",
+        "n|tbl|public.terms",
+        "e|tbl|public.terms",
+        "n|rel|public.terms",
+        "n|type|public.terms",
+        "n|rel|public.terms_pkey",
+        "n|rel|public.terms_academic_year_id_name_unique"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "attendance_records"
+      ],
+      "writes": [
+        "s|tbl|public.attendance_records",
+        "n|tbl|public.attendance_records",
+        "e|tbl|public.attendance_records",
+        "n|rel|public.attendance_records",
+        "n|type|public.attendance_records",
+        "n|rel|public.attendance_records_pkey"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.attendance_status"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "competition_judges"
+      ],
+      "writes": [
+        "s|tbl|public.competition_judges",
+        "n|tbl|public.competition_judges",
+        "e|tbl|public.competition_judges",
+        "n|rel|public.competition_judges",
+        "n|type|public.competition_judges",
+        "n|rel|public.competition_judges_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "competition_participants"
+      ],
+      "writes": [
+        "s|tbl|public.competition_participants",
+        "n|tbl|public.competition_participants",
+        "e|tbl|public.competition_participants",
+        "n|rel|public.competition_participants",
+        "n|type|public.competition_participants",
+        "n|rel|public.competition_participants_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "competitions"
+      ],
+      "writes": [
+        "s|tbl|public.competitions",
+        "n|tbl|public.competitions",
+        "e|tbl|public.competitions",
+        "n|rel|public.competitions",
+        "n|type|public.competitions",
+        "n|rel|public.competitions_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "clubs"
+      ],
+      "writes": [
+        "s|tbl|public.clubs",
+        "n|tbl|public.clubs",
+        "e|tbl|public.clubs",
+        "n|rel|public.clubs",
+        "n|type|public.clubs",
+        "n|rel|public.clubs_pkey",
+        "n|rel|public.clubs_name_key"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "mentor_subjects"
+      ],
+      "writes": [
+        "s|tbl|public.mentor_subjects",
+        "n|tbl|public.mentor_subjects",
+        "e|tbl|public.mentor_subjects",
+        "n|rel|public.mentor_subjects",
+        "n|type|public.mentor_subjects",
+        "n|rel|public.mentor_subjects_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "mentors"
+      ],
+      "writes": [
+        "s|tbl|public.mentors",
+        "n|tbl|public.mentors",
+        "e|tbl|public.mentors",
+        "n|rel|public.mentors",
+        "n|type|public.mentors",
+        "n|rel|public.mentors_pkey",
+        "n|rel|public.mentors_user_id_key"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "resources"
+      ],
+      "writes": [
+        "s|tbl|public.resources",
+        "n|tbl|public.resources",
+        "e|tbl|public.resources",
+        "n|rel|public.resources",
+        "n|type|public.resources",
+        "n|rel|public.resources_pkey"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.resource_kind"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "draft_clubs"
+      ],
+      "writes": [
+        "s|tbl|public.draft_clubs",
+        "n|tbl|public.draft_clubs",
+        "e|tbl|public.draft_clubs",
+        "n|rel|public.draft_clubs",
+        "n|type|public.draft_clubs",
+        "n|rel|public.draft_clubs_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "draft_notes"
+      ],
+      "writes": [
+        "s|tbl|public.draft_notes",
+        "n|tbl|public.draft_notes",
+        "e|tbl|public.draft_notes",
+        "n|rel|public.draft_notes",
+        "n|type|public.draft_notes",
+        "n|rel|public.draft_notes_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "draft_resources"
+      ],
+      "writes": [
+        "s|tbl|public.draft_resources",
+        "n|tbl|public.draft_resources",
+        "e|tbl|public.draft_resources",
+        "n|rel|public.draft_resources",
+        "n|type|public.draft_resources",
+        "n|rel|public.draft_resources_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "recommendation_drafts"
+      ],
+      "writes": [
+        "s|tbl|public.recommendation_drafts",
+        "n|tbl|public.recommendation_drafts",
+        "e|tbl|public.recommendation_drafts",
+        "n|rel|public.recommendation_drafts",
+        "n|type|public.recommendation_drafts",
+        "n|rel|public.recommendation_drafts_pkey"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.recommendation_kind",
+        "n|enum|public.recommendation_status"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "sms_batches"
+      ],
+      "writes": [
+        "s|tbl|public.sms_batches",
+        "n|tbl|public.sms_batches",
+        "e|tbl|public.sms_batches",
+        "n|rel|public.sms_batches",
+        "n|type|public.sms_batches",
+        "n|rel|public.sms_batches_pkey",
+        "n|rel|public.sms_batches_bs_year_bs_month_unique"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.sms_batch_status"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "sms_deliveries"
+      ],
+      "writes": [
+        "s|tbl|public.sms_deliveries",
+        "n|tbl|public.sms_deliveries",
+        "e|tbl|public.sms_deliveries",
+        "n|rel|public.sms_deliveries",
+        "n|type|public.sms_deliveries",
+        "n|rel|public.sms_deliveries_pkey",
+        "n|rel|public.sms_deliveries_message_id_phone_unique"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.sms_send_state",
+        "n|enum|public.sms_delivery_result"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "sms_messages"
+      ],
+      "writes": [
+        "s|tbl|public.sms_messages",
+        "n|tbl|public.sms_messages",
+        "e|tbl|public.sms_messages",
+        "n|rel|public.sms_messages",
+        "n|type|public.sms_messages",
+        "n|rel|public.sms_messages_pkey",
+        "n|rel|public.sms_messages_batch_id_student_id_unique"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.sms_approval_status"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "audit_log"
+      ],
+      "writes": [
+        "s|tbl|public.audit_log",
+        "n|tbl|public.audit_log",
+        "e|tbl|public.audit_log",
+        "n|rel|public.audit_log",
+        "n|type|public.audit_log",
+        "n|rel|public.audit_log_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "enrollments",
+        "enrollments_one_active_per_student"
+      ],
+      "writes": [
+        "s|idx|public.enrollments_one_active_per_student",
+        "n|idx|public.enrollments_one_active_per_student",
+        "e|idx|public.enrollments_one_active_per_student",
+        "n|rel|public.enrollments_one_active_per_student"
+      ],
+      "reads": [
+        "n|tbl|public.enrollments",
+        "n|sch|public",
+        "n|col|public.enrollments.student_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "enrollments",
+        "enrollments_class_idx"
+      ],
+      "writes": [
+        "s|idx|public.enrollments_class_idx",
+        "n|idx|public.enrollments_class_idx",
+        "e|idx|public.enrollments_class_idx",
+        "n|rel|public.enrollments_class_idx"
+      ],
+      "reads": [
+        "n|tbl|public.enrollments",
+        "n|sch|public",
+        "n|col|public.enrollments.class_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "marks",
+        "marks_student_idx"
+      ],
+      "writes": [
+        "s|idx|public.marks_student_idx",
+        "n|idx|public.marks_student_idx",
+        "e|idx|public.marks_student_idx",
+        "n|rel|public.marks_student_idx"
+      ],
+      "reads": [
+        "n|tbl|public.marks",
+        "n|sch|public",
+        "n|col|public.marks.student_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "attendance_records",
+        "attendance_student_date_idx"
+      ],
+      "writes": [
+        "s|idx|public.attendance_student_date_idx",
+        "n|idx|public.attendance_student_date_idx",
+        "e|idx|public.attendance_student_date_idx",
+        "n|rel|public.attendance_student_date_idx"
+      ],
+      "reads": [
+        "n|tbl|public.attendance_records",
+        "n|sch|public",
+        "n|col|public.attendance_records.student_id",
+        "n|col|public.attendance_records.date"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "attendance_records",
+        "attendance_date_idx"
+      ],
+      "writes": [
+        "s|idx|public.attendance_date_idx",
+        "n|idx|public.attendance_date_idx",
+        "e|idx|public.attendance_date_idx",
+        "n|rel|public.attendance_date_idx"
+      ],
+      "reads": [
+        "n|tbl|public.attendance_records",
+        "n|sch|public",
+        "n|col|public.attendance_records.date"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "recommendation_drafts",
+        "drafts_one_open_per_subject"
+      ],
+      "writes": [
+        "s|idx|public.drafts_one_open_per_subject",
+        "n|idx|public.drafts_one_open_per_subject",
+        "e|idx|public.drafts_one_open_per_subject",
+        "n|rel|public.drafts_one_open_per_subject"
+      ],
+      "reads": [
+        "n|tbl|public.recommendation_drafts",
+        "n|sch|public",
+        "n|col|public.recommendation_drafts.student_id",
+        "n|col|public.recommendation_drafts.subject_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "recommendation_drafts",
+        "drafts_one_open_extracurricular"
+      ],
+      "writes": [
+        "s|idx|public.drafts_one_open_extracurricular",
+        "n|idx|public.drafts_one_open_extracurricular",
+        "e|idx|public.drafts_one_open_extracurricular",
+        "n|rel|public.drafts_one_open_extracurricular"
+      ],
+      "reads": [
+        "n|tbl|public.recommendation_drafts",
+        "n|sch|public",
+        "n|col|public.recommendation_drafts.student_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "recommendation_drafts",
+        "drafts_one_never_participated_per_term"
+      ],
+      "writes": [
+        "s|idx|public.drafts_one_never_participated_per_term",
+        "n|idx|public.drafts_one_never_participated_per_term",
+        "e|idx|public.drafts_one_never_participated_per_term",
+        "n|rel|public.drafts_one_never_participated_per_term"
+      ],
+      "reads": [
+        "n|tbl|public.recommendation_drafts",
+        "n|sch|public",
+        "n|col|public.recommendation_drafts.student_id",
+        "n|col|public.recommendation_drafts.term_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "recommendation_drafts",
+        "drafts_queue_idx"
+      ],
+      "writes": [
+        "s|idx|public.drafts_queue_idx",
+        "n|idx|public.drafts_queue_idx",
+        "e|idx|public.drafts_queue_idx",
+        "n|rel|public.drafts_queue_idx"
+      ],
+      "reads": [
+        "n|tbl|public.recommendation_drafts",
+        "n|sch|public",
+        "n|col|public.recommendation_drafts.status",
+        "n|col|public.recommendation_drafts.created_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "sms_deliveries",
+        "sms_deliveries_state_idx"
+      ],
+      "writes": [
+        "s|idx|public.sms_deliveries_state_idx",
+        "n|idx|public.sms_deliveries_state_idx",
+        "e|idx|public.sms_deliveries_state_idx",
+        "n|rel|public.sms_deliveries_state_idx"
+      ],
+      "reads": [
+        "n|tbl|public.sms_deliveries",
+        "n|sch|public",
+        "n|col|public.sms_deliveries.send_state"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "audit_log",
+        "audit_log_entity_idx"
+      ],
+      "writes": [
+        "s|idx|public.audit_log_entity_idx",
+        "n|idx|public.audit_log_entity_idx",
+        "e|idx|public.audit_log_entity_idx",
+        "n|rel|public.audit_log_entity_idx"
+      ],
+      "reads": [
+        "n|tbl|public.audit_log",
+        "n|sch|public",
+        "n|col|public.audit_log.entity_type",
+        "n|col|public.audit_log.entity_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "audit_log",
+        "audit_log_actor_idx"
+      ],
+      "writes": [
+        "s|idx|public.audit_log_actor_idx",
+        "n|idx|public.audit_log_actor_idx",
+        "e|idx|public.audit_log_actor_idx",
+        "n|rel|public.audit_log_actor_idx"
+      ],
+      "reads": [
+        "n|tbl|public.audit_log",
+        "n|sch|public",
+        "n|col|public.audit_log.actor_id",
+        "n|col|public.audit_log.created_at"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "guardians"
+      ],
+      "writes": [
+        "s|fk|public.guardians.guardians_student_id_users_id_fkey",
+        "n|fk|public.guardians.guardians_student_id_users_id_fkey",
+        "e|fk|public.guardians.guardians_student_id_users_id_fkey",
+        "n|con|public.guardians.guardians_student_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.guardians",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.guardians.student_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "class_teachers"
+      ],
+      "writes": [
+        "s|fk|public.class_teachers.class_teachers_class_id_classes_id_fkey",
+        "n|fk|public.class_teachers.class_teachers_class_id_classes_id_fkey",
+        "e|fk|public.class_teachers.class_teachers_class_id_classes_id_fkey",
+        "n|con|public.class_teachers.class_teachers_class_id_classes_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.class_teachers",
+        "n|sch|public",
+        "n|tbl|public.classes",
+        "n|sch|public",
+        "n|col|public.class_teachers.class_id",
+        "n|col|public.classes.id",
+        "e|uniqueness|public.classes.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "class_teachers"
+      ],
+      "writes": [
+        "s|fk|public.class_teachers.class_teachers_teacher_id_users_id_fkey",
+        "n|fk|public.class_teachers.class_teachers_teacher_id_users_id_fkey",
+        "e|fk|public.class_teachers.class_teachers_teacher_id_users_id_fkey",
+        "n|con|public.class_teachers.class_teachers_teacher_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.class_teachers",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.class_teachers.teacher_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "classes"
+      ],
+      "writes": [
+        "s|fk|public.classes.classes_academic_year_id_academic_years_id_fkey",
+        "n|fk|public.classes.classes_academic_year_id_academic_years_id_fkey",
+        "e|fk|public.classes.classes_academic_year_id_academic_years_id_fkey",
+        "n|con|public.classes.classes_academic_year_id_academic_years_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.classes",
+        "n|sch|public",
+        "n|tbl|public.academic_years",
+        "n|sch|public",
+        "n|col|public.classes.academic_year_id",
+        "n|col|public.academic_years.id",
+        "e|uniqueness|public.academic_years.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "enrollments"
+      ],
+      "writes": [
+        "s|fk|public.enrollments.enrollments_student_id_users_id_fkey",
+        "n|fk|public.enrollments.enrollments_student_id_users_id_fkey",
+        "e|fk|public.enrollments.enrollments_student_id_users_id_fkey",
+        "n|con|public.enrollments.enrollments_student_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.enrollments",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.enrollments.student_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "enrollments"
+      ],
+      "writes": [
+        "s|fk|public.enrollments.enrollments_class_id_classes_id_fkey",
+        "n|fk|public.enrollments.enrollments_class_id_classes_id_fkey",
+        "e|fk|public.enrollments.enrollments_class_id_classes_id_fkey",
+        "n|con|public.enrollments.enrollments_class_id_classes_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.enrollments",
+        "n|sch|public",
+        "n|tbl|public.classes",
+        "n|sch|public",
+        "n|col|public.enrollments.class_id",
+        "n|col|public.classes.id",
+        "e|uniqueness|public.classes.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "exams"
+      ],
+      "writes": [
+        "s|fk|public.exams.exams_class_id_classes_id_fkey",
+        "n|fk|public.exams.exams_class_id_classes_id_fkey",
+        "e|fk|public.exams.exams_class_id_classes_id_fkey",
+        "n|con|public.exams.exams_class_id_classes_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.exams",
+        "n|sch|public",
+        "n|tbl|public.classes",
+        "n|sch|public",
+        "n|col|public.exams.class_id",
+        "n|col|public.classes.id",
+        "e|uniqueness|public.classes.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "exams"
+      ],
+      "writes": [
+        "s|fk|public.exams.exams_subject_id_subjects_id_fkey",
+        "n|fk|public.exams.exams_subject_id_subjects_id_fkey",
+        "e|fk|public.exams.exams_subject_id_subjects_id_fkey",
+        "n|con|public.exams.exams_subject_id_subjects_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.exams",
+        "n|sch|public",
+        "n|tbl|public.subjects",
+        "n|sch|public",
+        "n|col|public.exams.subject_id",
+        "n|col|public.subjects.id",
+        "e|uniqueness|public.subjects.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "exams"
+      ],
+      "writes": [
+        "s|fk|public.exams.exams_term_id_terms_id_fkey",
+        "n|fk|public.exams.exams_term_id_terms_id_fkey",
+        "e|fk|public.exams.exams_term_id_terms_id_fkey",
+        "n|con|public.exams.exams_term_id_terms_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.exams",
+        "n|sch|public",
+        "n|tbl|public.terms",
+        "n|sch|public",
+        "n|col|public.exams.term_id",
+        "n|col|public.terms.id",
+        "e|uniqueness|public.terms.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "exams"
+      ],
+      "writes": [
+        "s|fk|public.exams.exams_created_by_users_id_fkey",
+        "n|fk|public.exams.exams_created_by_users_id_fkey",
+        "e|fk|public.exams.exams_created_by_users_id_fkey",
+        "n|con|public.exams.exams_created_by_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.exams",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.exams.created_by",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "marks"
+      ],
+      "writes": [
+        "s|fk|public.marks.marks_exam_id_exams_id_fkey",
+        "n|fk|public.marks.marks_exam_id_exams_id_fkey",
+        "e|fk|public.marks.marks_exam_id_exams_id_fkey",
+        "n|con|public.marks.marks_exam_id_exams_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.marks",
+        "n|sch|public",
+        "n|tbl|public.exams",
+        "n|sch|public",
+        "n|col|public.marks.exam_id",
+        "n|col|public.exams.id",
+        "e|uniqueness|public.exams.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "marks"
+      ],
+      "writes": [
+        "s|fk|public.marks.marks_student_id_users_id_fkey",
+        "n|fk|public.marks.marks_student_id_users_id_fkey",
+        "e|fk|public.marks.marks_student_id_users_id_fkey",
+        "n|con|public.marks.marks_student_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.marks",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.marks.student_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "marks"
+      ],
+      "writes": [
+        "s|fk|public.marks.marks_grade_id_grade_scale_id_fkey",
+        "n|fk|public.marks.marks_grade_id_grade_scale_id_fkey",
+        "e|fk|public.marks.marks_grade_id_grade_scale_id_fkey",
+        "n|con|public.marks.marks_grade_id_grade_scale_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.marks",
+        "n|sch|public",
+        "n|tbl|public.grade_scale",
+        "n|sch|public",
+        "n|col|public.marks.grade_id",
+        "n|col|public.grade_scale.id",
+        "e|uniqueness|public.grade_scale.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "marks"
+      ],
+      "writes": [
+        "s|fk|public.marks.marks_entered_by_users_id_fkey",
+        "n|fk|public.marks.marks_entered_by_users_id_fkey",
+        "e|fk|public.marks.marks_entered_by_users_id_fkey",
+        "n|con|public.marks.marks_entered_by_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.marks",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.marks.entered_by",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "school_settings"
+      ],
+      "writes": [
+        "s|fk|public.school_settings.school_settings_jwKFTu3iOXgL_fkey",
+        "n|fk|public.school_settings.school_settings_jwKFTu3iOXgL_fkey",
+        "e|fk|public.school_settings.school_settings_jwKFTu3iOXgL_fkey",
+        "n|con|public.school_settings.school_settings_jwKFTu3iOXgL_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.school_settings",
+        "n|sch|public",
+        "n|tbl|public.grade_scale",
+        "n|sch|public",
+        "n|col|public.school_settings.recommendation_cutoff_grade_id",
+        "n|col|public.grade_scale.id",
+        "e|uniqueness|public.grade_scale.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "terms"
+      ],
+      "writes": [
+        "s|fk|public.terms.terms_academic_year_id_academic_years_id_fkey",
+        "n|fk|public.terms.terms_academic_year_id_academic_years_id_fkey",
+        "e|fk|public.terms.terms_academic_year_id_academic_years_id_fkey",
+        "n|con|public.terms.terms_academic_year_id_academic_years_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.terms",
+        "n|sch|public",
+        "n|tbl|public.academic_years",
+        "n|sch|public",
+        "n|col|public.terms.academic_year_id",
+        "n|col|public.academic_years.id",
+        "e|uniqueness|public.academic_years.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "attendance_records"
+      ],
+      "writes": [
+        "s|fk|public.attendance_records.attendance_records_student_id_users_id_fkey",
+        "n|fk|public.attendance_records.attendance_records_student_id_users_id_fkey",
+        "e|fk|public.attendance_records.attendance_records_student_id_users_id_fkey",
+        "n|con|public.attendance_records.attendance_records_student_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.attendance_records",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.attendance_records.student_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "attendance_records"
+      ],
+      "writes": [
+        "s|fk|public.attendance_records.attendance_records_recorded_by_users_id_fkey",
+        "n|fk|public.attendance_records.attendance_records_recorded_by_users_id_fkey",
+        "e|fk|public.attendance_records.attendance_records_recorded_by_users_id_fkey",
+        "n|con|public.attendance_records.attendance_records_recorded_by_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.attendance_records",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.attendance_records.recorded_by",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "competition_judges"
+      ],
+      "writes": [
+        "s|fk|public.competition_judges.competition_judges_competition_id_competitions_id_fkey",
+        "n|fk|public.competition_judges.competition_judges_competition_id_competitions_id_fkey",
+        "e|fk|public.competition_judges.competition_judges_competition_id_competitions_id_fkey",
+        "n|con|public.competition_judges.competition_judges_competition_id_competitions_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.competition_judges",
+        "n|sch|public",
+        "n|tbl|public.competitions",
+        "n|sch|public",
+        "n|col|public.competition_judges.competition_id",
+        "n|col|public.competitions.id",
+        "e|uniqueness|public.competitions.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "competition_judges"
+      ],
+      "writes": [
+        "s|fk|public.competition_judges.competition_judges_judge_id_users_id_fkey",
+        "n|fk|public.competition_judges.competition_judges_judge_id_users_id_fkey",
+        "e|fk|public.competition_judges.competition_judges_judge_id_users_id_fkey",
+        "n|con|public.competition_judges.competition_judges_judge_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.competition_judges",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.competition_judges.judge_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "competition_participants"
+      ],
+      "writes": [
+        "s|fk|public.competition_participants.competition_participants_competition_id_competitions_id_fkey",
+        "n|fk|public.competition_participants.competition_participants_competition_id_competitions_id_fkey",
+        "e|fk|public.competition_participants.competition_participants_competition_id_competitions_id_fkey",
+        "n|con|public.competition_participants.competition_participants_competition_id_competitions_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.competition_participants",
+        "n|sch|public",
+        "n|tbl|public.competitions",
+        "n|sch|public",
+        "n|col|public.competition_participants.competition_id",
+        "n|col|public.competitions.id",
+        "e|uniqueness|public.competitions.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "competition_participants"
+      ],
+      "writes": [
+        "s|fk|public.competition_participants.competition_participants_student_id_users_id_fkey",
+        "n|fk|public.competition_participants.competition_participants_student_id_users_id_fkey",
+        "e|fk|public.competition_participants.competition_participants_student_id_users_id_fkey",
+        "n|con|public.competition_participants.competition_participants_student_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.competition_participants",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.competition_participants.student_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "competition_participants"
+      ],
+      "writes": [
+        "s|fk|public.competition_participants.competition_participants_grade_id_grade_scale_id_fkey",
+        "n|fk|public.competition_participants.competition_participants_grade_id_grade_scale_id_fkey",
+        "e|fk|public.competition_participants.competition_participants_grade_id_grade_scale_id_fkey",
+        "n|con|public.competition_participants.competition_participants_grade_id_grade_scale_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.competition_participants",
+        "n|sch|public",
+        "n|tbl|public.grade_scale",
+        "n|sch|public",
+        "n|col|public.competition_participants.grade_id",
+        "n|col|public.grade_scale.id",
+        "e|uniqueness|public.grade_scale.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "competition_participants"
+      ],
+      "writes": [
+        "s|fk|public.competition_participants.competition_participants_rated_by_judge_fkey",
+        "n|fk|public.competition_participants.competition_participants_rated_by_judge_fkey",
+        "e|fk|public.competition_participants.competition_participants_rated_by_judge_fkey",
+        "n|con|public.competition_participants.competition_participants_rated_by_judge_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.competition_participants",
+        "n|sch|public",
+        "n|tbl|public.competition_judges",
+        "n|sch|public",
+        "n|col|public.competition_participants.competition_id",
+        "n|col|public.competition_participants.rated_by",
+        "n|col|public.competition_judges.competition_id",
+        "n|col|public.competition_judges.judge_id",
+        "e|uniqueness|public.competition_judges.competition_id.judge_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "mentor_subjects"
+      ],
+      "writes": [
+        "s|fk|public.mentor_subjects.mentor_subjects_mentor_id_mentors_id_fkey",
+        "n|fk|public.mentor_subjects.mentor_subjects_mentor_id_mentors_id_fkey",
+        "e|fk|public.mentor_subjects.mentor_subjects_mentor_id_mentors_id_fkey",
+        "n|con|public.mentor_subjects.mentor_subjects_mentor_id_mentors_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.mentor_subjects",
+        "n|sch|public",
+        "n|tbl|public.mentors",
+        "n|sch|public",
+        "n|col|public.mentor_subjects.mentor_id",
+        "n|col|public.mentors.id",
+        "e|uniqueness|public.mentors.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "mentor_subjects"
+      ],
+      "writes": [
+        "s|fk|public.mentor_subjects.mentor_subjects_subject_id_subjects_id_fkey",
+        "n|fk|public.mentor_subjects.mentor_subjects_subject_id_subjects_id_fkey",
+        "e|fk|public.mentor_subjects.mentor_subjects_subject_id_subjects_id_fkey",
+        "n|con|public.mentor_subjects.mentor_subjects_subject_id_subjects_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.mentor_subjects",
+        "n|sch|public",
+        "n|tbl|public.subjects",
+        "n|sch|public",
+        "n|col|public.mentor_subjects.subject_id",
+        "n|col|public.subjects.id",
+        "e|uniqueness|public.subjects.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "mentors"
+      ],
+      "writes": [
+        "s|fk|public.mentors.mentors_user_id_users_id_fkey",
+        "n|fk|public.mentors.mentors_user_id_users_id_fkey",
+        "e|fk|public.mentors.mentors_user_id_users_id_fkey",
+        "n|con|public.mentors.mentors_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.mentors",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.mentors.user_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "resources"
+      ],
+      "writes": [
+        "s|fk|public.resources.resources_subject_id_subjects_id_fkey",
+        "n|fk|public.resources.resources_subject_id_subjects_id_fkey",
+        "e|fk|public.resources.resources_subject_id_subjects_id_fkey",
+        "n|con|public.resources.resources_subject_id_subjects_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.resources",
+        "n|sch|public",
+        "n|tbl|public.subjects",
+        "n|sch|public",
+        "n|col|public.resources.subject_id",
+        "n|col|public.subjects.id",
+        "e|uniqueness|public.subjects.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "draft_clubs"
+      ],
+      "writes": [
+        "s|fk|public.draft_clubs.draft_clubs_draft_id_recommendation_drafts_id_fkey",
+        "n|fk|public.draft_clubs.draft_clubs_draft_id_recommendation_drafts_id_fkey",
+        "e|fk|public.draft_clubs.draft_clubs_draft_id_recommendation_drafts_id_fkey",
+        "n|con|public.draft_clubs.draft_clubs_draft_id_recommendation_drafts_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.draft_clubs",
+        "n|sch|public",
+        "n|tbl|public.recommendation_drafts",
+        "n|sch|public",
+        "n|col|public.draft_clubs.draft_id",
+        "n|col|public.recommendation_drafts.id",
+        "e|uniqueness|public.recommendation_drafts.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "draft_clubs"
+      ],
+      "writes": [
+        "s|fk|public.draft_clubs.draft_clubs_club_id_clubs_id_fkey",
+        "n|fk|public.draft_clubs.draft_clubs_club_id_clubs_id_fkey",
+        "e|fk|public.draft_clubs.draft_clubs_club_id_clubs_id_fkey",
+        "n|con|public.draft_clubs.draft_clubs_club_id_clubs_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.draft_clubs",
+        "n|sch|public",
+        "n|tbl|public.clubs",
+        "n|sch|public",
+        "n|col|public.draft_clubs.club_id",
+        "n|col|public.clubs.id",
+        "e|uniqueness|public.clubs.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "draft_notes"
+      ],
+      "writes": [
+        "s|fk|public.draft_notes.draft_notes_draft_id_recommendation_drafts_id_fkey",
+        "n|fk|public.draft_notes.draft_notes_draft_id_recommendation_drafts_id_fkey",
+        "e|fk|public.draft_notes.draft_notes_draft_id_recommendation_drafts_id_fkey",
+        "n|con|public.draft_notes.draft_notes_draft_id_recommendation_drafts_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.draft_notes",
+        "n|sch|public",
+        "n|tbl|public.recommendation_drafts",
+        "n|sch|public",
+        "n|col|public.draft_notes.draft_id",
+        "n|col|public.recommendation_drafts.id",
+        "e|uniqueness|public.recommendation_drafts.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "draft_resources"
+      ],
+      "writes": [
+        "s|fk|public.draft_resources.draft_resources_draft_id_recommendation_drafts_id_fkey",
+        "n|fk|public.draft_resources.draft_resources_draft_id_recommendation_drafts_id_fkey",
+        "e|fk|public.draft_resources.draft_resources_draft_id_recommendation_drafts_id_fkey",
+        "n|con|public.draft_resources.draft_resources_draft_id_recommendation_drafts_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.draft_resources",
+        "n|sch|public",
+        "n|tbl|public.recommendation_drafts",
+        "n|sch|public",
+        "n|col|public.draft_resources.draft_id",
+        "n|col|public.recommendation_drafts.id",
+        "e|uniqueness|public.recommendation_drafts.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "draft_resources"
+      ],
+      "writes": [
+        "s|fk|public.draft_resources.draft_resources_resource_id_resources_id_fkey",
+        "n|fk|public.draft_resources.draft_resources_resource_id_resources_id_fkey",
+        "e|fk|public.draft_resources.draft_resources_resource_id_resources_id_fkey",
+        "n|con|public.draft_resources.draft_resources_resource_id_resources_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.draft_resources",
+        "n|sch|public",
+        "n|tbl|public.resources",
+        "n|sch|public",
+        "n|col|public.draft_resources.resource_id",
+        "n|col|public.resources.id",
+        "e|uniqueness|public.resources.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "recommendation_drafts"
+      ],
+      "writes": [
+        "s|fk|public.recommendation_drafts.recommendation_drafts_student_id_users_id_fkey",
+        "n|fk|public.recommendation_drafts.recommendation_drafts_student_id_users_id_fkey",
+        "e|fk|public.recommendation_drafts.recommendation_drafts_student_id_users_id_fkey",
+        "n|con|public.recommendation_drafts.recommendation_drafts_student_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.recommendation_drafts",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.recommendation_drafts.student_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "recommendation_drafts"
+      ],
+      "writes": [
+        "s|fk|public.recommendation_drafts.recommendation_drafts_subject_id_subjects_id_fkey",
+        "n|fk|public.recommendation_drafts.recommendation_drafts_subject_id_subjects_id_fkey",
+        "e|fk|public.recommendation_drafts.recommendation_drafts_subject_id_subjects_id_fkey",
+        "n|con|public.recommendation_drafts.recommendation_drafts_subject_id_subjects_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.recommendation_drafts",
+        "n|sch|public",
+        "n|tbl|public.subjects",
+        "n|sch|public",
+        "n|col|public.recommendation_drafts.subject_id",
+        "n|col|public.subjects.id",
+        "e|uniqueness|public.subjects.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "recommendation_drafts"
+      ],
+      "writes": [
+        "s|fk|public.recommendation_drafts.recommendation_drafts_term_id_terms_id_fkey",
+        "n|fk|public.recommendation_drafts.recommendation_drafts_term_id_terms_id_fkey",
+        "e|fk|public.recommendation_drafts.recommendation_drafts_term_id_terms_id_fkey",
+        "n|con|public.recommendation_drafts.recommendation_drafts_term_id_terms_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.recommendation_drafts",
+        "n|sch|public",
+        "n|tbl|public.terms",
+        "n|sch|public",
+        "n|col|public.recommendation_drafts.term_id",
+        "n|col|public.terms.id",
+        "e|uniqueness|public.terms.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "recommendation_drafts"
+      ],
+      "writes": [
+        "s|fk|public.recommendation_drafts.recommendation_drafts_mentor_id_mentors_id_fkey",
+        "n|fk|public.recommendation_drafts.recommendation_drafts_mentor_id_mentors_id_fkey",
+        "e|fk|public.recommendation_drafts.recommendation_drafts_mentor_id_mentors_id_fkey",
+        "n|con|public.recommendation_drafts.recommendation_drafts_mentor_id_mentors_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.recommendation_drafts",
+        "n|sch|public",
+        "n|tbl|public.mentors",
+        "n|sch|public",
+        "n|col|public.recommendation_drafts.mentor_id",
+        "n|col|public.mentors.id",
+        "e|uniqueness|public.mentors.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "recommendation_drafts"
+      ],
+      "writes": [
+        "s|fk|public.recommendation_drafts.recommendation_drafts_mentor_confirmed_by_users_id_fkey",
+        "n|fk|public.recommendation_drafts.recommendation_drafts_mentor_confirmed_by_users_id_fkey",
+        "e|fk|public.recommendation_drafts.recommendation_drafts_mentor_confirmed_by_users_id_fkey",
+        "n|con|public.recommendation_drafts.recommendation_drafts_mentor_confirmed_by_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.recommendation_drafts",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.recommendation_drafts.mentor_confirmed_by",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "recommendation_drafts"
+      ],
+      "writes": [
+        "s|fk|public.recommendation_drafts.recommendation_drafts_locked_by_users_id_fkey",
+        "n|fk|public.recommendation_drafts.recommendation_drafts_locked_by_users_id_fkey",
+        "e|fk|public.recommendation_drafts.recommendation_drafts_locked_by_users_id_fkey",
+        "n|con|public.recommendation_drafts.recommendation_drafts_locked_by_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.recommendation_drafts",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.recommendation_drafts.locked_by",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "recommendation_drafts"
+      ],
+      "writes": [
+        "s|fk|public.recommendation_drafts.recommendation_drafts_reviewed_by_users_id_fkey",
+        "n|fk|public.recommendation_drafts.recommendation_drafts_reviewed_by_users_id_fkey",
+        "e|fk|public.recommendation_drafts.recommendation_drafts_reviewed_by_users_id_fkey",
+        "n|con|public.recommendation_drafts.recommendation_drafts_reviewed_by_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.recommendation_drafts",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.recommendation_drafts.reviewed_by",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "sms_batches"
+      ],
+      "writes": [
+        "s|fk|public.sms_batches.sms_batches_approved_by_users_id_fkey",
+        "n|fk|public.sms_batches.sms_batches_approved_by_users_id_fkey",
+        "e|fk|public.sms_batches.sms_batches_approved_by_users_id_fkey",
+        "n|con|public.sms_batches.sms_batches_approved_by_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.sms_batches",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.sms_batches.approved_by",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "sms_batches"
+      ],
+      "writes": [
+        "s|fk|public.sms_batches.sms_batches_bs_month_fkey",
+        "n|fk|public.sms_batches.sms_batches_bs_month_fkey",
+        "e|fk|public.sms_batches.sms_batches_bs_month_fkey",
+        "n|con|public.sms_batches.sms_batches_bs_month_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.sms_batches",
+        "n|sch|public",
+        "n|tbl|public.bs_months",
+        "n|sch|public",
+        "n|col|public.sms_batches.bs_year",
+        "n|col|public.sms_batches.bs_month",
+        "n|col|public.bs_months.bs_year",
+        "n|col|public.bs_months.bs_month",
+        "e|uniqueness|public.bs_months.bs_month.bs_year"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "sms_deliveries"
+      ],
+      "writes": [
+        "s|fk|public.sms_deliveries.sms_deliveries_message_id_sms_messages_id_fkey",
+        "n|fk|public.sms_deliveries.sms_deliveries_message_id_sms_messages_id_fkey",
+        "e|fk|public.sms_deliveries.sms_deliveries_message_id_sms_messages_id_fkey",
+        "n|con|public.sms_deliveries.sms_deliveries_message_id_sms_messages_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.sms_deliveries",
+        "n|sch|public",
+        "n|tbl|public.sms_messages",
+        "n|sch|public",
+        "n|col|public.sms_deliveries.message_id",
+        "n|col|public.sms_messages.id",
+        "e|uniqueness|public.sms_messages.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "sms_messages"
+      ],
+      "writes": [
+        "s|fk|public.sms_messages.sms_messages_batch_id_sms_batches_id_fkey",
+        "n|fk|public.sms_messages.sms_messages_batch_id_sms_batches_id_fkey",
+        "e|fk|public.sms_messages.sms_messages_batch_id_sms_batches_id_fkey",
+        "n|con|public.sms_messages.sms_messages_batch_id_sms_batches_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.sms_messages",
+        "n|sch|public",
+        "n|tbl|public.sms_batches",
+        "n|sch|public",
+        "n|col|public.sms_messages.batch_id",
+        "n|col|public.sms_batches.id",
+        "e|uniqueness|public.sms_batches.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "sms_messages"
+      ],
+      "writes": [
+        "s|fk|public.sms_messages.sms_messages_student_id_users_id_fkey",
+        "n|fk|public.sms_messages.sms_messages_student_id_users_id_fkey",
+        "e|fk|public.sms_messages.sms_messages_student_id_users_id_fkey",
+        "n|con|public.sms_messages.sms_messages_student_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.sms_messages",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.sms_messages.student_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "sms_messages"
+      ],
+      "writes": [
+        "s|fk|public.sms_messages.sms_messages_unrecorded_overridden_by_users_id_fkey",
+        "n|fk|public.sms_messages.sms_messages_unrecorded_overridden_by_users_id_fkey",
+        "e|fk|public.sms_messages.sms_messages_unrecorded_overridden_by_users_id_fkey",
+        "n|con|public.sms_messages.sms_messages_unrecorded_overridden_by_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.sms_messages",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.sms_messages.unrecorded_overridden_by",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "sms_messages"
+      ],
+      "writes": [
+        "s|fk|public.sms_messages.sms_messages_approved_by_users_id_fkey",
+        "n|fk|public.sms_messages.sms_messages_approved_by_users_id_fkey",
+        "e|fk|public.sms_messages.sms_messages_approved_by_users_id_fkey",
+        "n|con|public.sms_messages.sms_messages_approved_by_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.sms_messages",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.sms_messages.approved_by",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "audit_log"
+      ],
+      "writes": [
+        "s|fk|public.audit_log.audit_log_actor_id_users_id_fkey",
+        "n|fk|public.audit_log.audit_log_actor_id_users_id_fkey",
+        "e|fk|public.audit_log.audit_log_actor_id_users_id_fkey",
+        "n|con|public.audit_log.audit_log_actor_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.audit_log",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.audit_log.actor_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    }
+  ],
+  "ddl": [
+    {
+      "schema": "public",
+      "name": "guardians",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "users",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "bs_months",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "school_holidays",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "academic_years",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "class_teachers",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "classes",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "enrollments",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "exams",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "grade_scale",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "marks",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "school_settings",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "subjects",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "terms",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "attendance_records",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "competition_judges",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "competition_participants",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "competitions",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "clubs",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "mentor_subjects",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "mentors",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "resources",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "draft_clubs",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "draft_notes",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "draft_resources",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "recommendation_drafts",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "sms_batches",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "sms_deliveries",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "sms_messages",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "audit_log",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "attendance_status",
+      "values": [
+        "present",
+        "absent",
+        "not_recorded"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "recommendation_kind",
+      "values": [
+        "low_exam",
+        "low_extracurricular",
+        "never_participated"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "recommendation_status",
+      "values": [
+        "pending",
+        "approved",
+        "rejected"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "resource_kind",
+      "values": [
+        "note",
+        "practice"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "sms_approval_status",
+      "values": [
+        "pending",
+        "approved",
+        "removed"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "sms_batch_status",
+      "values": [
+        "open",
+        "approved"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "sms_delivery_result",
+      "values": [
+        "unknown",
+        "delivered",
+        "undelivered"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "sms_send_state",
+      "values": [
+        "pending",
+        "sent",
+        "failed"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "user_role",
+      "values": [
+        "student",
+        "teacher",
+        "judge",
+        "coordinator"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "table": "guardians",
+      "name": "student_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guardians",
+      "name": "name",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guardians",
+      "name": "primary_phone",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guardians",
+      "name": "secondary_phone",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guardians",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "guardians",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "users_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "clerk_user_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "full_name",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "email",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "role",
+      "type": "user_role",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "is_admin",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "false",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "student_code",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "active",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "true",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "bs_months",
+      "name": "bs_year",
+      "type": "smallint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "bs_months",
+      "name": "bs_month",
+      "type": "smallint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "bs_months",
+      "name": "days_in_month",
+      "type": "smallint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "bs_months",
+      "name": "starts_on",
+      "type": "date",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "school_holidays",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "school_holidays_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "school_holidays",
+      "name": "date",
+      "type": "date",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "school_holidays",
+      "name": "name",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "school_holidays",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "academic_years",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "academic_years_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "academic_years",
+      "name": "name",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "academic_years",
+      "name": "starts_on",
+      "type": "date",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "academic_years",
+      "name": "ends_on",
+      "type": "date",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "class_teachers",
+      "name": "class_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "class_teachers",
+      "name": "teacher_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "classes",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "classes_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "classes",
+      "name": "academic_year_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "classes",
+      "name": "name",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "classes",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "classes",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "enrollments",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "enrollments_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "enrollments",
+      "name": "student_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "enrollments",
+      "name": "class_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "enrollments",
+      "name": "enrolled_on",
+      "type": "date",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "enrollments",
+      "name": "left_on",
+      "type": "date",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "enrollments",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "enrollments",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "exams",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "exams_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "exams",
+      "name": "name",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "exams",
+      "name": "class_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "exams",
+      "name": "subject_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "exams",
+      "name": "term_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "exams",
+      "name": "full_marks",
+      "type": "numeric(6,2)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "exams",
+      "name": "held_on",
+      "type": "date",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "exams",
+      "name": "created_by",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "exams",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "exams",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "grade_scale",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "grade_scale_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "grade_scale",
+      "name": "letter",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "grade_scale",
+      "name": "rank",
+      "type": "smallint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "grade_scale",
+      "name": "min_percent",
+      "type": "numeric(5,2)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "marks",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "marks_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "marks",
+      "name": "exam_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "marks",
+      "name": "student_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "marks",
+      "name": "marks_obtained",
+      "type": "numeric(6,2)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "marks",
+      "name": "grade_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "marks",
+      "name": "entered_by",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "marks",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "marks",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "school_settings",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "1",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "school_settings",
+      "name": "school_name",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "school_settings",
+      "name": "attendance_minimum_percent",
+      "type": "numeric(5,2)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'75'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "school_settings",
+      "name": "recommendation_cutoff_grade_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "school_settings",
+      "name": "review_overdue_days",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "7",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "school_settings",
+      "name": "weekly_off_days",
+      "type": "smallint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 1,
+      "default": "ARRAY[6]",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "school_settings",
+      "name": "sms_test_mode",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "true",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "school_settings",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "school_settings",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "subjects",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "subjects_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "subjects",
+      "name": "name",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "subjects",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "subjects",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "terms",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "terms_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "terms",
+      "name": "academic_year_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "terms",
+      "name": "name",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "terms",
+      "name": "starts_on",
+      "type": "date",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "terms",
+      "name": "ends_on",
+      "type": "date",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "attendance_records",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "attendance_records_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "attendance_records",
+      "name": "student_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "attendance_records",
+      "name": "date",
+      "type": "date",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "attendance_records",
+      "name": "status",
+      "type": "attendance_status",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'not_recorded'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "attendance_records",
+      "name": "recorded_by",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "attendance_records",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "attendance_records",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "competition_judges",
+      "name": "competition_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "competition_judges",
+      "name": "judge_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "competition_participants",
+      "name": "competition_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "competition_participants",
+      "name": "student_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "competition_participants",
+      "name": "grade_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "competition_participants",
+      "name": "rated_by",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "competition_participants",
+      "name": "rated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "competitions",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "competitions_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "competitions",
+      "name": "name",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "competitions",
+      "name": "starts_on",
+      "type": "date",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "competitions",
+      "name": "ends_on",
+      "type": "date",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "competitions",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "competitions",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "clubs",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "clubs_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "clubs",
+      "name": "name",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "clubs",
+      "name": "category",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "clubs",
+      "name": "description",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "clubs",
+      "name": "active",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "true",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "clubs",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "clubs",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "mentor_subjects",
+      "name": "mentor_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "mentor_subjects",
+      "name": "subject_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "mentors",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "mentors_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "mentors",
+      "name": "user_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "mentors",
+      "name": "active",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "true",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "mentors",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "mentors",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "resources",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "resources_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "resources",
+      "name": "subject_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "resources",
+      "name": "kind",
+      "type": "resource_kind",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "resources",
+      "name": "title",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "resources",
+      "name": "url",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "resources",
+      "name": "description",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "resources",
+      "name": "active",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "true",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "resources",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "resources",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "draft_clubs",
+      "name": "draft_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "draft_clubs",
+      "name": "club_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "draft_notes",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "draft_notes_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "draft_notes",
+      "name": "draft_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "draft_notes",
+      "name": "body",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "draft_notes",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "draft_resources",
+      "name": "draft_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "draft_resources",
+      "name": "resource_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "recommendation_drafts",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "recommendation_drafts_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "recommendation_drafts",
+      "name": "student_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "recommendation_drafts",
+      "name": "kind",
+      "type": "recommendation_kind",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "recommendation_drafts",
+      "name": "subject_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "recommendation_drafts",
+      "name": "term_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "recommendation_drafts",
+      "name": "reason",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "recommendation_drafts",
+      "name": "status",
+      "type": "recommendation_status",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'pending'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "recommendation_drafts",
+      "name": "mentor_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "recommendation_drafts",
+      "name": "mentor_confirmed_by",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "recommendation_drafts",
+      "name": "mentor_confirmed_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "recommendation_drafts",
+      "name": "locked_by",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "recommendation_drafts",
+      "name": "locked_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "recommendation_drafts",
+      "name": "reviewed_by",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "recommendation_drafts",
+      "name": "reviewed_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "recommendation_drafts",
+      "name": "rejection_reason",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "recommendation_drafts",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "recommendation_drafts",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "sms_batches",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "sms_batches_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "sms_batches",
+      "name": "bs_year",
+      "type": "smallint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "sms_batches",
+      "name": "bs_month",
+      "type": "smallint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "sms_batches",
+      "name": "status",
+      "type": "sms_batch_status",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'open'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "sms_batches",
+      "name": "approved_by",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "sms_batches",
+      "name": "approved_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "sms_batches",
+      "name": "last_reminded_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "sms_batches",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "sms_batches",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "sms_deliveries",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "sms_deliveries_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "sms_deliveries",
+      "name": "message_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "sms_deliveries",
+      "name": "phone",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "sms_deliveries",
+      "name": "send_state",
+      "type": "sms_send_state",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'pending'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "sms_deliveries",
+      "name": "is_test",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "true",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "sms_deliveries",
+      "name": "provider_message_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "sms_deliveries",
+      "name": "sent_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "sms_deliveries",
+      "name": "delivery_result",
+      "type": "sms_delivery_result",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'unknown'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "sms_deliveries",
+      "name": "result_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "sms_deliveries",
+      "name": "failure_reason",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "sms_deliveries",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "sms_messages",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "sms_messages_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "sms_messages",
+      "name": "batch_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "sms_messages",
+      "name": "student_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "sms_messages",
+      "name": "percentage",
+      "type": "numeric(5,2)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "sms_messages",
+      "name": "days_present",
+      "type": "smallint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "sms_messages",
+      "name": "days_absent",
+      "type": "smallint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "sms_messages",
+      "name": "days_not_recorded",
+      "type": "smallint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "0",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "sms_messages",
+      "name": "unrecorded_overridden_by",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "sms_messages",
+      "name": "body",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "sms_messages",
+      "name": "approval_status",
+      "type": "sms_approval_status",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'pending'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "sms_messages",
+      "name": "approved_by",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "sms_messages",
+      "name": "approved_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "sms_messages",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "sms_messages",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "audit_log",
+      "name": "id",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "audit_log_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "9223372036854775807",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "audit_log",
+      "name": "actor_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "audit_log",
+      "name": "action",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "audit_log",
+      "name": "entity_type",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "audit_log",
+      "name": "entity_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "audit_log",
+      "name": "before",
+      "type": "jsonb",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "audit_log",
+      "name": "after",
+      "type": "jsonb",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "audit_log",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "enrollments",
+      "name": "enrollments_one_active_per_student",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "student_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": true,
+      "where": "\"left_on\" is null",
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "enrollments",
+      "name": "enrollments_class_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "class_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "marks",
+      "name": "marks_student_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "student_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "attendance_records",
+      "name": "attendance_student_date_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "student_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "date",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "attendance_records",
+      "name": "attendance_date_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "date",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "recommendation_drafts",
+      "name": "drafts_one_open_per_subject",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "student_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "subject_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": true,
+      "where": "\"status\" = 'pending' and \"kind\" = 'low_exam'",
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "recommendation_drafts",
+      "name": "drafts_one_open_extracurricular",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "student_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": true,
+      "where": "\"status\" = 'pending' and \"kind\" in ('low_extracurricular', 'never_participated')",
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "recommendation_drafts",
+      "name": "drafts_one_never_participated_per_term",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "student_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "term_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": true,
+      "where": "\"kind\" = 'never_participated'",
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "recommendation_drafts",
+      "name": "drafts_queue_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "status",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "created_at",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "sms_deliveries",
+      "name": "sms_deliveries_state_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "send_state",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "audit_log",
+      "name": "audit_log_entity_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "entity_type",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "entity_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "audit_log",
+      "name": "audit_log_actor_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "actor_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "created_at",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "guardians",
+      "name": "guardians_student_id_users_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "student_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "users",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "class_teachers",
+      "name": "class_teachers_class_id_classes_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "class_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "classes",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "class_teachers",
+      "name": "class_teachers_teacher_id_users_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "teacher_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "users",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "classes",
+      "name": "classes_academic_year_id_academic_years_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "academic_year_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "academic_years",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "enrollments",
+      "name": "enrollments_student_id_users_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "student_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "users",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "enrollments",
+      "name": "enrollments_class_id_classes_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "class_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "classes",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "exams",
+      "name": "exams_class_id_classes_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "class_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "classes",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "exams",
+      "name": "exams_subject_id_subjects_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "subject_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "subjects",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "exams",
+      "name": "exams_term_id_terms_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "term_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "terms",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "exams",
+      "name": "exams_created_by_users_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "created_by"
+      ],
+      "schemaTo": "public",
+      "tableTo": "users",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "marks",
+      "name": "marks_exam_id_exams_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "exam_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "exams",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "marks",
+      "name": "marks_student_id_users_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "student_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "users",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "marks",
+      "name": "marks_grade_id_grade_scale_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "grade_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "grade_scale",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "marks",
+      "name": "marks_entered_by_users_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "entered_by"
+      ],
+      "schemaTo": "public",
+      "tableTo": "users",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "school_settings",
+      "name": "school_settings_jwKFTu3iOXgL_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "recommendation_cutoff_grade_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "grade_scale",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "terms",
+      "name": "terms_academic_year_id_academic_years_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "academic_year_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "academic_years",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "attendance_records",
+      "name": "attendance_records_student_id_users_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "student_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "users",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "attendance_records",
+      "name": "attendance_records_recorded_by_users_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "recorded_by"
+      ],
+      "schemaTo": "public",
+      "tableTo": "users",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "competition_judges",
+      "name": "competition_judges_competition_id_competitions_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "competition_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "competitions",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "competition_judges",
+      "name": "competition_judges_judge_id_users_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "judge_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "users",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "competition_participants",
+      "name": "competition_participants_competition_id_competitions_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "competition_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "competitions",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "competition_participants",
+      "name": "competition_participants_student_id_users_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "student_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "users",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "competition_participants",
+      "name": "competition_participants_grade_id_grade_scale_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "grade_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "grade_scale",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "competition_participants",
+      "name": "competition_participants_rated_by_judge_fkey",
+      "nameExplicit": true,
+      "columns": [
+        "competition_id",
+        "rated_by"
+      ],
+      "schemaTo": "public",
+      "tableTo": "competition_judges",
+      "columnsTo": [
+        "competition_id",
+        "judge_id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "mentor_subjects",
+      "name": "mentor_subjects_mentor_id_mentors_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "mentor_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "mentors",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "mentor_subjects",
+      "name": "mentor_subjects_subject_id_subjects_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "subject_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "subjects",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "mentors",
+      "name": "mentors_user_id_users_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "user_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "users",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "resources",
+      "name": "resources_subject_id_subjects_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "subject_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "subjects",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "draft_clubs",
+      "name": "draft_clubs_draft_id_recommendation_drafts_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "draft_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "recommendation_drafts",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "draft_clubs",
+      "name": "draft_clubs_club_id_clubs_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "club_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "clubs",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "draft_notes",
+      "name": "draft_notes_draft_id_recommendation_drafts_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "draft_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "recommendation_drafts",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "draft_resources",
+      "name": "draft_resources_draft_id_recommendation_drafts_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "draft_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "recommendation_drafts",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "draft_resources",
+      "name": "draft_resources_resource_id_resources_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "resource_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "resources",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "recommendation_drafts",
+      "name": "recommendation_drafts_student_id_users_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "student_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "users",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "recommendation_drafts",
+      "name": "recommendation_drafts_subject_id_subjects_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "subject_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "subjects",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "recommendation_drafts",
+      "name": "recommendation_drafts_term_id_terms_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "term_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "terms",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "recommendation_drafts",
+      "name": "recommendation_drafts_mentor_id_mentors_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "mentor_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "mentors",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "recommendation_drafts",
+      "name": "recommendation_drafts_mentor_confirmed_by_users_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "mentor_confirmed_by"
+      ],
+      "schemaTo": "public",
+      "tableTo": "users",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "recommendation_drafts",
+      "name": "recommendation_drafts_locked_by_users_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "locked_by"
+      ],
+      "schemaTo": "public",
+      "tableTo": "users",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "recommendation_drafts",
+      "name": "recommendation_drafts_reviewed_by_users_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "reviewed_by"
+      ],
+      "schemaTo": "public",
+      "tableTo": "users",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "sms_batches",
+      "name": "sms_batches_approved_by_users_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "approved_by"
+      ],
+      "schemaTo": "public",
+      "tableTo": "users",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "sms_batches",
+      "name": "sms_batches_bs_month_fkey",
+      "nameExplicit": true,
+      "columns": [
+        "bs_year",
+        "bs_month"
+      ],
+      "schemaTo": "public",
+      "tableTo": "bs_months",
+      "columnsTo": [
+        "bs_year",
+        "bs_month"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "sms_deliveries",
+      "name": "sms_deliveries_message_id_sms_messages_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "message_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "sms_messages",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "sms_messages",
+      "name": "sms_messages_batch_id_sms_batches_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "batch_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "sms_batches",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "sms_messages",
+      "name": "sms_messages_student_id_users_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "student_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "users",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "sms_messages",
+      "name": "sms_messages_unrecorded_overridden_by_users_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "unrecorded_overridden_by"
+      ],
+      "schemaTo": "public",
+      "tableTo": "users",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "sms_messages",
+      "name": "sms_messages_approved_by_users_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "approved_by"
+      ],
+      "schemaTo": "public",
+      "tableTo": "users",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "audit_log",
+      "name": "audit_log_actor_id_users_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "actor_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "users",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "bs_months",
+      "name": "bs_months_pkey",
+      "columns": [
+        "bs_year",
+        "bs_month"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "class_teachers",
+      "name": "class_teachers_pkey",
+      "columns": [
+        "class_id",
+        "teacher_id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "competition_judges",
+      "name": "competition_judges_pkey",
+      "columns": [
+        "competition_id",
+        "judge_id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "competition_participants",
+      "name": "competition_participants_pkey",
+      "columns": [
+        "competition_id",
+        "student_id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "mentor_subjects",
+      "name": "mentor_subjects_pkey",
+      "columns": [
+        "mentor_id",
+        "subject_id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "draft_clubs",
+      "name": "draft_clubs_pkey",
+      "columns": [
+        "draft_id",
+        "club_id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "draft_resources",
+      "name": "draft_resources_pkey",
+      "columns": [
+        "draft_id",
+        "resource_id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "guardians",
+      "name": "guardians_pkey",
+      "columns": [
+        "student_id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "users_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "school_holidays",
+      "name": "school_holidays_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "academic_years",
+      "name": "academic_years_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "classes",
+      "name": "classes_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "enrollments",
+      "name": "enrollments_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "exams",
+      "name": "exams_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "grade_scale",
+      "name": "grade_scale_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "marks",
+      "name": "marks_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "school_settings",
+      "name": "school_settings_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "subjects",
+      "name": "subjects_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "terms",
+      "name": "terms_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "attendance_records",
+      "name": "attendance_records_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "competitions",
+      "name": "competitions_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "clubs",
+      "name": "clubs_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "mentors",
+      "name": "mentors_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "resources",
+      "name": "resources_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "draft_notes",
+      "name": "draft_notes_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "recommendation_drafts",
+      "name": "recommendation_drafts_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "sms_batches",
+      "name": "sms_batches_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "sms_deliveries",
+      "name": "sms_deliveries_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "sms_messages",
+      "name": "sms_messages_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "audit_log",
+      "name": "audit_log_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "classes",
+      "name": "classes_academic_year_id_name_unique",
+      "nameExplicit": false,
+      "columns": [
+        "academic_year_id",
+        "name"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "exams",
+      "name": "exams_class_id_subject_id_term_id_name_unique",
+      "nameExplicit": false,
+      "columns": [
+        "class_id",
+        "subject_id",
+        "term_id",
+        "name"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "marks",
+      "name": "marks_exam_id_student_id_unique",
+      "nameExplicit": false,
+      "columns": [
+        "exam_id",
+        "student_id"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "terms",
+      "name": "terms_academic_year_id_name_unique",
+      "nameExplicit": false,
+      "columns": [
+        "academic_year_id",
+        "name"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "sms_batches",
+      "name": "sms_batches_bs_year_bs_month_unique",
+      "nameExplicit": false,
+      "columns": [
+        "bs_year",
+        "bs_month"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "sms_deliveries",
+      "name": "sms_deliveries_message_id_phone_unique",
+      "nameExplicit": false,
+      "columns": [
+        "message_id",
+        "phone"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "sms_messages",
+      "name": "sms_messages_batch_id_student_id_unique",
+      "nameExplicit": false,
+      "columns": [
+        "batch_id",
+        "student_id"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "users_clerk_user_id_key",
+      "nameExplicit": false,
+      "columns": [
+        "clerk_user_id"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "users_email_key",
+      "nameExplicit": false,
+      "columns": [
+        "email"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "users_student_code_key",
+      "nameExplicit": false,
+      "columns": [
+        "student_code"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "bs_months",
+      "name": "bs_months_starts_on_key",
+      "nameExplicit": false,
+      "columns": [
+        "starts_on"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "school_holidays",
+      "name": "school_holidays_date_key",
+      "nameExplicit": false,
+      "columns": [
+        "date"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "academic_years",
+      "name": "academic_years_name_key",
+      "nameExplicit": false,
+      "columns": [
+        "name"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "grade_scale",
+      "name": "grade_scale_letter_key",
+      "nameExplicit": false,
+      "columns": [
+        "letter"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "grade_scale",
+      "name": "grade_scale_rank_key",
+      "nameExplicit": false,
+      "columns": [
+        "rank"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "grade_scale",
+      "name": "grade_scale_min_percent_key",
+      "nameExplicit": false,
+      "columns": [
+        "min_percent"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "subjects",
+      "name": "subjects_name_key",
+      "nameExplicit": false,
+      "columns": [
+        "name"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "clubs",
+      "name": "clubs_name_key",
+      "nameExplicit": false,
+      "columns": [
+        "name"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "mentors",
+      "name": "mentors_user_id_key",
+      "nameExplicit": false,
+      "columns": [
+        "user_id"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "guardians",
+      "name": "guardians_primary_phone_format",
+      "value": "\"primary_phone\" ~ '^[+]?[0-9]{7,15}$'",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "guardians",
+      "name": "guardians_secondary_phone_format",
+      "value": "\"secondary_phone\" is null or \"secondary_phone\" ~ '^[+]?[0-9]{7,15}$'",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "guardians",
+      "name": "guardians_phones_differ",
+      "value": "\"secondary_phone\" is null or \"secondary_phone\" <> \"primary_phone\"",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "users_student_code_students_only",
+      "value": "\"student_code\" is null or \"role\" = 'student'",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "bs_months",
+      "name": "bs_months_month_range",
+      "value": "\"bs_month\" between 1 and 12",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "bs_months",
+      "name": "bs_months_days_range",
+      "value": "\"days_in_month\" between 29 and 32",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "academic_years",
+      "name": "academic_years_dates",
+      "value": "\"ends_on\" >= \"starts_on\"",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "enrollments",
+      "name": "enrollments_dates",
+      "value": "\"left_on\" is null or \"left_on\" >= \"enrolled_on\"",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "exams",
+      "name": "exams_full_marks",
+      "value": "\"full_marks\" > 0",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "grade_scale",
+      "name": "grade_scale_rank",
+      "value": "\"rank\" >= 1",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "grade_scale",
+      "name": "grade_scale_percent",
+      "value": "\"min_percent\" between 0 and 100",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "marks",
+      "name": "marks_non_negative",
+      "value": "\"marks_obtained\" >= 0",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "school_settings",
+      "name": "school_settings_singleton",
+      "value": "\"id\" = 1",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "school_settings",
+      "name": "school_settings_attendance_percent",
+      "value": "\"attendance_minimum_percent\" between 0 and 100",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "school_settings",
+      "name": "school_settings_overdue_days",
+      "value": "\"review_overdue_days\" >= 1",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "school_settings",
+      "name": "school_settings_weekly_off_days",
+      "value": "\"weekly_off_days\" <@ ARRAY[0,1,2,3,4,5,6]::smallint[]",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "terms",
+      "name": "terms_dates",
+      "value": "\"ends_on\" >= \"starts_on\"",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "competition_participants",
+      "name": "competition_participants_rating_complete",
+      "value": "(\"grade_id\" is null) = (\"rated_by\" is null) and (\"grade_id\" is null) = (\"rated_at\" is null)",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "competitions",
+      "name": "competitions_dates",
+      "value": "\"ends_on\" >= \"starts_on\"",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "recommendation_drafts",
+      "name": "drafts_reason_present",
+      "value": "char_length(btrim(\"reason\")) > 0",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "recommendation_drafts",
+      "name": "drafts_subject_matches_kind",
+      "value": "(\"kind\" = 'low_exam') = (\"subject_id\" is not null)",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "recommendation_drafts",
+      "name": "drafts_term_matches_kind",
+      "value": "(\"kind\" = 'never_participated') = (\"term_id\" is not null)",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "recommendation_drafts",
+      "name": "drafts_review_matches_status",
+      "value": "(\"status\" = 'pending') = (\"reviewed_by\" is null and \"reviewed_at\" is null)",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "recommendation_drafts",
+      "name": "drafts_rejection_reason",
+      "value": "(\"status\" = 'rejected') = (\"rejection_reason\" is not null and char_length(btrim(\"rejection_reason\")) > 0)",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "recommendation_drafts",
+      "name": "drafts_mentor_only_for_exams",
+      "value": "\"mentor_id\" is null or \"kind\" = 'low_exam'",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "recommendation_drafts",
+      "name": "drafts_mentor_confirmation",
+      "value": "(\"mentor_confirmed_by\" is null) = (\"mentor_confirmed_at\" is null) and (\"mentor_confirmed_by\" is null or \"mentor_id\" is not null)",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "recommendation_drafts",
+      "name": "drafts_lock_pair",
+      "value": "(\"locked_by\" is null) = (\"locked_at\" is null) and (\"locked_by\" is null or \"status\" = 'pending')",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "sms_batches",
+      "name": "sms_batches_approval_matches_status",
+      "value": "(\"status\" = 'approved') = (\"approved_by\" is not null and \"approved_at\" is not null)",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "sms_deliveries",
+      "name": "sms_deliveries_sent_has_time",
+      "value": "(\"send_state\" = 'sent') = (\"sent_at\" is not null)",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "sms_deliveries",
+      "name": "sms_deliveries_result_needs_sent",
+      "value": "\"delivery_result\" = 'unknown' or \"send_state\" = 'sent'",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "sms_messages",
+      "name": "sms_messages_body_single_segment",
+      "value": "char_length(\"body\") between 1 and 160 and \"body\" ~ '^[ -~]+$'",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "sms_messages",
+      "name": "sms_messages_counts",
+      "value": "\"days_present\" >= 0 and \"days_absent\" >= 0 and \"days_not_recorded\" >= 0 and \"percentage\" between 0 and 100",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "sms_messages",
+      "name": "sms_messages_approval_matches_status",
+      "value": "(\"approval_status\" = 'approved') = (\"approved_by\" is not null and \"approved_at\" is not null)",
+      "entityType": "checks"
+    }
+  ]
+}
