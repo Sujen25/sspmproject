@@ -1,5 +1,17 @@
 <!-- BEGIN:nextjs-agent-rules -->
 
+
+## Coding Standards
+
+Before making any changes to this repository, thoroughly read these documents in full:
+
+- [backend.md](./docs/backend.md) — backend conventions and standards
+- [frontend.md](./docs/frontend.md) — frontend conventions and standards
+- [design.md](./docs/design.md) — design guidelines and standards
+
+Follow the rules in these documents for all code, UI, and design changes. If a request conflicts with them, flag the conflict before proceeding.
+
+
 ## This is NOT the Next.js you know
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
